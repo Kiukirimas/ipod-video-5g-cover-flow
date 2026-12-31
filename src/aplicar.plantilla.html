@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iPod Video 5G Cover Flow patcher</title>
+<style>
+:root{color-scheme:light dark}
+body{font:17px/1.55 system-ui,"Segoe UI",sans-serif;max-width:38rem;margin:0 auto;padding:2.5rem 1.25rem;background:light-dark(#fff,#17181a);color:light-dark(#1b1c1e,#e9e9ea)}
+h1{font-size:1.6rem;line-height:1.2;margin:0 0 .75rem}
+label{display:block;border:2px dashed light-dark(#8a94a3,#707a88);border-radius:10px;padding:1.75rem 1rem;margin:1.5rem 0;cursor:pointer}
+label:hover,label.on{border-color:#2f74d0}
+input{font:inherit;display:block;margin-top:.6rem;max-width:100%}
+#r{min-height:3.2em;font-weight:600}.mal{color:light-dark(#a8241c,#ff8f86)}.bien{color:light-dark(#176b34,#7ed698)}
+a.b{display:inline-block;margin-top:.6rem;background:#1f61b8;color:#fff;padding:.6rem 1.1rem;border-radius:8px;text-decoration:none}
+button{font:inherit;font-size:.95rem;background:none;border:0;color:light-dark(#1f61b8,#86b6f5);text-decoration:underline;cursor:pointer;padding:0;float:right}
+</style></head><body>
+<button id="idi" type="button"></button><h1 id="t"></h1><p id="p"></p>
+<label id="z"><span id="q"></span><input type="file" id="f" accept=".ipsw,.zip,.bin"></label>
+<div id="r" role="status"></div><p id="n"></p>
+<script>
+const PARCHES=[@@PARCHES@@];
+const TX={en:{idi:"Español",t:"Cover Flow for iPod Video 5G",p:"Choose Apple's original firmware 1.3 or 1.2.1 for the iPod Video 5G (iPod_13.1.3.ipsw or iPod_13.1.2.1.ipsw). This page makes the modified .bin on your computer. Nothing is uploaded.",q:"Choose or drop the .ipsw file (or an original .bin)",n:"Only for the 5th generation iPod Video (2005). Do not install the result on a 5.5G or any other iPod.",
+w:"Working…",ok:"Done and verified. ",dl:"Download ",ya:"This file already has the patch.",no:"This is not the original 1.3 or 1.2.1 firmware for the iPod Video 5G, so the patch was not applied. You need iPod_13.1.3.ipsw or iPod_13.1.2.1.ipsw. Files that start with iPod_25 are for the 5.5G.",er:"The file could not be read. It may be incomplete: download it again. If it still fails, update your browser."},
+es:{idi:"English",t:"Cover Flow para iPod Video 5G",p:"Elige el firmware original 1.3 o 1.2.1 de Apple para el iPod Video 5G (iPod_13.1.3.ipsw o iPod_13.1.2.1.ipsw). Esta página crea el .bin modificado en tu computadora. No se sube nada a internet.",q:"Elige o arrastra el archivo .ipsw (o un .bin original)",n:"Solo para el iPod Video de 5.ª generación (2005). No instales el resultado en un 5.5G ni en otro iPod.",
+w:"Trabajando…",ok:"Listo y verificado. ",dl:"Descargar ",ya:"Este archivo ya tiene el parche.",no:"Este no es el firmware original 1.3 ni 1.2.1 del iPod Video 5G, así que no se aplicó el parche. Necesitas iPod_13.1.3.ipsw o iPod_13.1.2.1.ipsw. Los archivos que empiezan con iPod_25 son del 5.5G.",er:"No se pudo leer el archivo. Puede estar incompleto: descárgalo de nuevo. Si sigue fallando, actualiza el navegador."}};
+const $=i=>document.getElementById(i);let L=(navigator.language||"en").startsWith("es")?"es":"en",est=null,url=null,nom="";
+const T=new Uint32Array(256).map((_,i)=>{for(let k=0;k<8;k++)i=i&1?0xEDB88320^i>>>1:i>>>1;return i});
+function crc(b){let c=-1;for(let i=0;i<b.length;i++)c=T[(c^b[i])&255]^c>>>8;return(c^-1)>>>0}
+function aplica(p,s){let o=4,so=0,to=0,w=0;const v=new DataView(p.buffer,p.byteOffset,p.length),E=p.length-12;
+ const num=()=>{let d=0,m=1;for(;;){const x=p[o++];d+=(x&127)*m;if(x&128)return d;m*=128;d+=m}},rel=()=>{const d=num();return d%2?-(d-1)/2:d/2};
+ let c=crc(s);if(c===v.getUint32(E+4,true))throw"ya";if(c!==v.getUint32(E,true)&&s[0x4258]===1){s=s.slice();s[0x4258]=0;c=crc(s)}
+ num();const t=new Uint8Array(num());const mt=num();o+=mt;if(c!==v.getUint32(E,true))throw"no";
+ while(o<E){const d=num(),k=d%4;let l=Math.floor(d/4)+1;
+  if(k===0){t.set(s.subarray(w,w+l),w);w+=l}else if(k===1){t.set(p.subarray(o,o+l),w);o+=l;w+=l}
+  else if(k===2){so+=rel();t.set(s.subarray(so,so+l),w);so+=l;w+=l}else{to+=rel();while(l--)t[w++]=t[to++]}}
+ if(crc(t)!==v.getUint32(E+4,true))throw"er";return t}
+async function saca(b){if(b[0]!==0x50||b[1]!==0x4B)return b;const v=new DataView(b.buffer);let e=b.length-22;
+ while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw"er";let c=v.getUint32(e+16,true);
+ for(let k=v.getUint16(e+10,true);k--;){const nl=v.getUint16(c+28,true),nom=new TextDecoder().decode(b.subarray(c+46,c+46+nl));
+  if(/^Firmware-/.test(nom)){const h=v.getUint32(c+42,true),i=h+30+v.getUint16(h+26,true)+v.getUint16(h+28,true),d=b.subarray(i,i+v.getUint32(c+20,true));
+   if(v.getUint16(c+10,true)===0)return d;return new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer())}
+  c+=46+nl+v.getUint16(c+30,true)+v.getUint16(c+32,true)}throw"no"}
+function pinta(){const x=TX[L];document.documentElement.lang=L;for(const i of["idi","t","p","q","n"])$(i).textContent=x[i];const r=$("r");r.textContent="";r.className="";if(!est)return;r.textContent=x[est];
+ if(est==="ok"){r.className="bien";const a=document.createElement("a");a.className="b";a.href=url;a.download=nom;a.textContent=x.dl+nom;r.append(document.createElement("br"),a)}else if(est!=="w")r.className="mal"}
+async function va(f){if(!f)return;est="w";pinta();await new Promise(r=>setTimeout(r,30));
+ try{const s=await saca(new Uint8Array(await f.arrayBuffer()));let t=null;for(const q of PARCHES){try{t=aplica(Uint8Array.from(atob(q.p),c=>c.charCodeAt(0)),s);nom=q.n;break}catch(e){if(e!=="no")throw e}}if(!t)throw"no";if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob([t],{type:"application/octet-stream"}));est="ok"}
+ catch(e){est=TX.en[e]?e:"er"}pinta()}
+$("f").onchange=e=>va(e.target.files[0]);$("idi").onclick=()=>{L=L==="es"?"en":"es";pinta()};
+for(const e of["dragover","dragleave","drop"])$("z").addEventListener(e,x=>{x.preventDefault();$("z").classList.toggle("on",e==="dragover");if(e==="drop")va(x.dataTransfer.files[0])});
+pinta();
+</script></body></html>
