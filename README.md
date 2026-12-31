@@ -35,7 +35,7 @@ It also changes these things:
 1. Get Apple's original `iPod_13.1.3.ipsw` or `iPod_13.1.2.1.ipsw`. They are not included here. Both patches add the same features.
 2. Download [`aplicar-parche.html`](aplicar-parche.html) (open it here and use **Download raw file**), open it in your browser and choose the `.ipsw`. It works offline and checks the result.
 3. Save the `.bin` it creates.
-4. Open that file in [iPodWizard 1.3](https://archive.org/details/iPodWizard) and use **Write to iPod**. Version 1.2 did not work in our test. The link is a third-party copy on the Internet Archive, so scan it before running it.
+4. Open that file in [iPodWizard 1.3](https://archive.org/details/iPodWizard) and use **Write to iPod**. Version 1.2 did not work in our test. The link is the copy we used. It is a third-party upload to the Internet Archive, so scan it before running it.
 5. Eject the iPod and let it restart.
 
 The `.bps` files are the same patches for BPS tools. Apply them to the file inside the `.ipsw`: `Firmware-13.6.3` for 1.3, `Firmware-13.6.2.1` for 1.2.1.
