@@ -2,7 +2,7 @@
 
 [Leer en español](README.es.md)
 
-A patch that adds Cover Flow and Classic-style split menus to Apple's own firmware on the 5th generation iPod Video. It is not Rockbox: your music library and Apple's menus stay.
+A patch that adds Cover Flow and Classic-style split menus to Apple's own firmware on the 5th generation iPod Video. It is not Rockbox: your music library, iTunes sync and Apple's menus stay.
 
 ![Demo recorded in an emulator with made-up covers](docs/demo.gif)
 

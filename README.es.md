@@ -2,7 +2,7 @@
 
 [Read in English](README.md)
 
-Un parche que agrega Cover Flow y menús divididos al estilo del Classic al firmware original de Apple del iPod Video de 5.ª generación. No es Rockbox: conservas tu biblioteca de música y los menús de Apple.
+Un parche que agrega Cover Flow y menús divididos al estilo del Classic al firmware original de Apple del iPod Video de 5.ª generación. No es Rockbox: conservas tu biblioteca de música, la sincronización con iTunes y los menús de Apple.
 
 ![Demostración grabada en un emulador con carátulas inventadas](docs/demo.gif)
 
