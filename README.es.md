@@ -35,7 +35,7 @@ También cambia esto:
 1. Consigue el `iPod_13.1.3.ipsw` o el `iPod_13.1.2.1.ipsw` original de Apple. Aquí no se incluyen. Los dos parches agregan lo mismo.
 2. Descarga [`aplicar-parche.html`](aplicar-parche.html) (ábrelo aquí y usa **Download raw file**), ábrelo en tu navegador y elige el `.ipsw`. Funciona sin internet y verifica el resultado.
 3. Guarda el `.bin` que crea.
-4. Abre ese archivo en iPodWizard 1.2 y usa **Write to iPod**.
+4. Abre ese archivo en [iPodWizard 1.3](https://archive.org/details/iPodWizard) y usa **Write to iPod**. La versión 1.2 no funcionó en nuestra prueba. El enlace es una copia de terceros en Internet Archive, así que analízala con tu antivirus antes de abrirla.
 5. Expulsa el iPod y deja que se reinicie.
 
 Los archivos `.bps` son los mismos parches para programas BPS. Se aplican al archivo que está dentro del `.ipsw`: `Firmware-13.6.3` en la 1.3 y `Firmware-13.6.2.1` en la 1.2.1.
@@ -68,7 +68,7 @@ El último comando tarda unos minutos.
 
 - **[iPodFirm / iPod5.5Firm](https://github.com/TheFauxDreamer/iPod5.5Firm), de TheFauxDreamer.** Este Cover Flow deriva de su parche `cover-flow` para el firmware 1.3: lectura de carátulas, geometría y texturas por columnas.
 - **[ipod-emulator](https://github.com/siggifly/ipod-emulator), de siggifly**, usado para las pruebas.
-- **iPodWizard**, usado para instalarlo.
+- **[iPodWizard](https://sourceforge.net/projects/ipodwizard/)**, de TheWizard y Kingstone, usado para instalarlo.
 - Idea, diseño y pruebas en un iPod real: el dueño de este repositorio. El código se escribió con Claude, la IA de Anthropic.
 
 ## Licencia
