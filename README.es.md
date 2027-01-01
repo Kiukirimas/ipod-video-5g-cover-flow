@@ -10,19 +10,33 @@ Un parche que agrega Cover Flow y menús divididos al estilo del Classic al firm
 
 ## Qué agrega
 
-- **Cover Flow** en el menú Music. Elige un álbum para ver sus canciones o presiona Play para reproducirlo.
+- **Cover Flow** en el menú Music. Elige un álbum para ver sus canciones.
+- **Play sin salir de Cover Flow**: Play reproduce el álbum del centro, aunque esté sonando otro. Si el del centro ya está sonando, lo pausa o lo continúa.
+- **Tres velocidades de rueda** para bibliotecas grandes, con salto de letra en letra. Se explican más abajo.
 - **Menús divididos**: la lista a la izquierda y una carátula en movimiento lento a la derecha.
 - Si no suena nada, aparecen carátulas de tu biblioteca al azar, con un fundido.
 - El menú y la carátula se deslizan juntos, como un solo bloque.
+
+## Velocidades de la rueda
+
+![Lento, rápido y salto de letra, grabado en un emulador con carátulas inventadas](docs/fast-spin.gif)
+
+| Dedo | Cover Flow |
+|---|---|
+| Despacio, hasta unos 5 álbumes por segundo | La carátula del centro se abre de frente |
+| Media vuelta en menos de 0,7 segundos, o un ritmo rápido constante | Todas las carátulas van de lado, como una baraja de cartas |
+| Tres vueltas completas más, sin parar | Salta de letra en letra y muestra la inicial |
+
+Al bajar la velocidad, la carátula del centro se abre de nuevo, aunque sigas con el dedo en la rueda. Una vuelta completa de la rueda son 16 álbumes.
 
 ## Antes de instalar
 
 **Puede dejar tu iPod sin arrancar hasta que lo restaures. Úsalo bajo tu responsabilidad y respalda antes tu música.**
 
 - Solo para el **iPod Video de 5.ª generación (2005)**, con firmware 1.3 o 1.2.1. No sirve para el 5.5G ni el Classic.
-- Las dos versiones han funcionado en **un solo iPod real**: la 1.2.1 durante unos días y la 1.3 recién instalada. Lo demás se probó en un emulador.
+- Las dos versiones han funcionado en **un solo iPod real**: la 1.2.1 durante unos días y la 1.3 desde entonces. El parche actual de la 1.3 es el que usa ese iPod. El parche actual de la 1.2.1, con las velocidades de la rueda y el nuevo Play, solo se ha probado en un emulador.
 - Ese iPod tiene memoria flash y unas 1000 canciones. No se ha probado con disco duro.
-- En una simulación con 32 MB de RAM, la memoria libre fue cómoda hasta unas 5000 canciones. Con 15 000 (probado en la 1.2.1), Cover Flow no se abrió.
+- En una simulación con 32 MB de RAM, Cover Flow funcionó con 8000 canciones y 889 álbumes. Con 15 000 (probado en una versión anterior de la 1.2.1), Cover Flow no se abrió.
 
 También cambia esto:
 
@@ -45,9 +59,9 @@ Los archivos `.bps` son los mismos parches para programas BPS. Se aplican al arc
 | Archivo | SHA-1 |
 |---|---|
 | Original 1.3 (`Firmware-13.6.3`) | `9b0e96ddec5c3832f548d65fbf1a1b026cce565f` |
-| Modificado 1.3 | `fe6177ea97f890258d679f30bf37c0a2fdc4f4d4` |
+| Modificado 1.3 | `84de1f99f3776245b5322283bbe8ee70bc08fcd1` |
 | Original 1.2.1 (`Firmware-13.6.2.1`) | `905fc4fc09379de068d9c4d0053589ee3ff1733b` |
-| Modificado 1.2.1 | `6388ede1735d3b02832c35dbc77d2fb3598810ba` |
+| Modificado 1.2.1 | `c1b3d7f4e15ed5f4abe837f2ad2655ee95b72ae2` |
 
 ## Compilar desde el código
 
@@ -69,8 +83,9 @@ El último comando tarda unos minutos.
 - **[iPodFirm / iPod5.5Firm](https://github.com/TheFauxDreamer/iPod5.5Firm), de TheFauxDreamer.** Este Cover Flow deriva de su parche `cover-flow` para el firmware 1.3: lectura de carátulas, geometría y texturas por columnas.
 - **[ipod-emulator](https://github.com/siggifly/ipod-emulator), de siggifly**, usado para las pruebas.
 - **[iPodWizard](https://sourceforge.net/projects/ipodwizard/)**, de TheWizard y Kingstone, usado para instalarlo.
+- **[Source Sans](https://github.com/adobe-fonts/source-sans), de Adobe**, SIL Open Font License 1.1: la forma de la inicial grande. Ver [LICENSE-OFL.txt](LICENSE-OFL.txt).
 - Idea, diseño y pruebas en un iPod real: el dueño de este repositorio. El código se escribió con Claude, la IA de Anthropic.
 
 ## Licencia
 
-GPL-2.0-or-later, ver [LICENSE](LICENSE). Cubre el código de este proyecto, no el firmware de Apple, que aquí no se distribuye. Este proyecto no está afiliado a Apple. iPod y Cover Flow son nombres de Apple.
+GPL-2.0-or-later, ver [LICENSE](LICENSE). Los contornos de las letras en `src/letras.h` conservan su propia licencia, [SIL OFL 1.1](LICENSE-OFL.txt). La GPL cubre el código de este proyecto, no el firmware de Apple, que aquí no se distribuye. Este proyecto no está afiliado a Apple. iPod y Cover Flow son nombres de Apple.

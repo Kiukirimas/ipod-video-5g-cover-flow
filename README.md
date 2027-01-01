@@ -10,19 +10,33 @@ A patch that adds Cover Flow and Classic-style split menus to Apple's own firmwa
 
 ## What it adds
 
-- **Cover Flow** in the Music menu. Pick an album to see its songs, or press Play to start it.
+- **Cover Flow** in the Music menu. Pick an album to see its songs.
+- **Play without leaving Cover Flow**: Play starts the centered album, even if another one is playing. If the centered album is already playing, it pauses or resumes.
+- **Three wheel speeds** for large libraries, including a jump from letter to letter. See below.
 - **Split menus**: the list on the left, a slowly moving album cover on the right.
 - When nothing is playing, covers from your library appear at random with a fade.
 - Menu and cover slide together as one block.
+
+## Wheel speeds
+
+![Slow, fast and letter jump, recorded in an emulator with made-up covers](docs/fast-spin.gif)
+
+| Finger | Cover Flow |
+|---|---|
+| Slow, up to about 5 albums per second | The center cover opens and faces you |
+| Half a turn in under 0.7 seconds, or a steady fast pace | All covers turn sideways, like a deck of cards |
+| Three more full turns without stopping | Jumps from letter to letter and shows the initial |
+
+Slow down and the center cover opens again, even if your finger is still on the wheel. One full turn of the wheel is 16 albums.
 
 ## Before you install
 
 **This can leave your iPod unable to start until you restore it. Use it at your own risk and back up your music first.**
 
 - Only for the **5th generation (2005) iPod Video**, with firmware 1.3 or 1.2.1. Not for the 5.5G or the Classic.
-- Both versions have run on **one real iPod**: 1.2.1 for a few days, 1.3 only just installed. Everything else was tested in an emulator.
+- Both versions have run on **one real iPod**: 1.2.1 for a few days and 1.3 since then. The current 1.3 patch is running on it. The current 1.2.1 patch, with the wheel speeds and the new Play button, has only been tested in an emulator.
 - That iPod has flash storage and about 1,000 songs. It has not been tested on a hard drive.
-- In a simulation with 32 MB of RAM, free memory was comfortable up to about 5,000 songs. At 15,000 (tested on 1.2.1), Cover Flow did not open.
+- In a simulation with 32 MB of RAM, Cover Flow worked with 8,000 songs and 889 albums. At 15,000 (tested on an earlier 1.2.1 version), Cover Flow did not open.
 
 It also changes these things:
 
@@ -45,9 +59,9 @@ The `.bps` files are the same patches for BPS tools. Apply them to the file insi
 | File | SHA-1 |
 |---|---|
 | Original 1.3 (`Firmware-13.6.3`) | `9b0e96ddec5c3832f548d65fbf1a1b026cce565f` |
-| Patched 1.3 | `fe6177ea97f890258d679f30bf37c0a2fdc4f4d4` |
+| Patched 1.3 | `84de1f99f3776245b5322283bbe8ee70bc08fcd1` |
 | Original 1.2.1 (`Firmware-13.6.2.1`) | `905fc4fc09379de068d9c4d0053589ee3ff1733b` |
-| Patched 1.2.1 | `6388ede1735d3b02832c35dbc77d2fb3598810ba` |
+| Patched 1.2.1 | `c1b3d7f4e15ed5f4abe837f2ad2655ee95b72ae2` |
 
 ## Build from source
 
@@ -69,8 +83,9 @@ The last command takes a few minutes. Comments in the code are in Spanish.
 - **[iPodFirm / iPod5.5Firm](https://github.com/TheFauxDreamer/iPod5.5Firm) by TheFauxDreamer.** The Cover Flow here is derived from its `cover-flow` patch for firmware 1.3: artwork reading, cover geometry and column textures.
 - **[ipod-emulator](https://github.com/siggifly/ipod-emulator) by siggifly**, used for testing.
 - **[iPodWizard](https://sourceforge.net/projects/ipodwizard/)** by TheWizard and Kingstone, used to install it.
+- **[Source Sans](https://github.com/adobe-fonts/source-sans) by Adobe**, SIL Open Font License 1.1: the shapes of the big initial. See [LICENSE-OFL.txt](LICENSE-OFL.txt).
 - Idea, design and testing on a real iPod: the owner of this repository. The code was written with Claude, Anthropic's AI.
 
 ## License
 
-GPL-2.0-or-later, see [LICENSE](LICENSE). It covers this project's code, not Apple's firmware, which is not distributed here. This project is not affiliated with Apple. iPod and Cover Flow are Apple's names.
+GPL-2.0-or-later, see [LICENSE](LICENSE). The letter outlines in `src/letras.h` keep their own license, [SIL OFL 1.1](LICENSE-OFL.txt). The GPL covers this project's code, not Apple's firmware, which is not distributed here. This project is not affiliated with Apple. iPod and Cover Flow are Apple's names.

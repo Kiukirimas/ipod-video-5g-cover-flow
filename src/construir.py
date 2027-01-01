@@ -36,7 +36,8 @@ CF=['--target=armv4t-none-eabi','-marm','-Os','-ffreestanding','-fno-builtin','-
 TY={r[1]:r[2] for r in res if r[0]=='Type'}
 run('clang',*CF,*DBG,'-DTIPO_IZQ=%d'%TY[24222],'-DTIPO_CEN=%d'%TY[24223],'-c',AQUI+'/cls.c','-o',TMP+'/c.o')
 run('clang',*[x if x!='-Os' else '-O2' for x in CF],*DBG,'-DTIPO_IZQ=%d'%TY[24222],'-DTIPO_CEN=%d'%TY[24223],'-mno-unaligned-access','-c',AQUI+'/cf.c','-o',TMP+'/f.o')
-open(TMP+'/b.S','w').write(' .section .bss.cfs,"aw",%nobits\n .global CFS\n .align 2\nCFS: .space 2400\n .global REG\nREG: .space 2404\n');run('clang',CF[0],'-c',TMP+'/b.S','-o',TMP+'/b.o')
+RG=2404 if '-DTRAZA' in sys.argv else 4 # registro: solo en pruebas
+open(TMP+'/b.S','w').write(' .section .bss.cfs,"aw",%%nobits\n .global CFS\n .align 2\nCFS: .space 2400\n .global REG\nREG: .space %d\n'%RG);run('clang',CF[0],'-c',TMP+'/b.S','-o',TMP+'/b.o')
 ids=[i for _,i in menus()]
 open(TMP+'/ids.S','w').write(' .section .text.menus,"ax"\n .global menus\n .align 2\nmenus: .hword '+','.join(map(str,ids))+',0\n .align 2\n')
 run('clang',*CF[:2],'-c',TMP+'/ids.S','-o',TMP+'/i.o');run('clang',CF[0],'-c',AQUI+'/cls.S','-o',TMP+'/v.o')
@@ -71,9 +72,11 @@ word(X.VVISTA+4,F['DTOR'],sy['h_dtor']);word(X.VVISTA+0x70,F['DRAW'],sy['h_draw'
 assert n[X.VIS:X.VIS+4]==struct.pack('<I',0xe92d4070);bl(X.VIS,sy['v_vis'],0xea)
 for a in X.BL:bl(a,sy['h_blit'])
 bl(X.BLB,sy['h_blit'],0xea)
-print('cover flow',len(b),'CFS',hex(sy['CFS']));assert sy['CFS']+2400<HU+HUL-600
+print('cover flow',len(b),'CFS',hex(sy['CFS']));assert sy['CFS']+2400+RG<=HU+HUL-448,'no cabe: sobran %d bytes'%(sy['CFS']+2400+RG-(HU+HUL-448));print('quedan',HU+HUL-448-sy['CFS']-2400-RG)
 word(X.VUI,F['EVUI'],sy['h_ui']);word(X.VLIS,F['EVLISTA'],sy['h_list']);word(X.VDLIS,F['DLISTA'],sy['h_dlis']);word(X.VACT,F['ACTIVA'],sy['h_act'])
 assert struct.unpack_from('<I',n,X.RES)[0]==0xe92d40f8;bl(X.RES,sy['h_res'],0xea)
+assert struct.unpack_from('<I',n,X.IRNP)[0]==0xe3a00001;struct.pack_into('<I',n,X.IRNP,0xeb000000);bl(X.IRNP,sy['v_np'])
+PL=F['PLAYSIG']-4;assert struct.unpack_from('<I',n,PL)[0]==0xe92d40f8;bl(PL,sy['v_play'],0xea)
 # menu Music con la opcion Cover Flow, tras Albums
 MU=HU+HUL-448;mr=next(r for r in res if r[0]=='Menu' and r[1]==24440);md=o[mr[2]:mr[2]+mr[3]];c0=struct.unpack_from('<I',md)[0]
 its=[bytearray(md[4+40*i:44+40*i]) for i in range(c0)];k=[struct.unpack_from('<h',x,0x18)[0] for x in its].index(X.ALBUMS)

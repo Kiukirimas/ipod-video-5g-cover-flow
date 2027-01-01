@@ -15,6 +15,7 @@
 #define L_FILAS 0xc60
 #define L_CUANTAS 0xc6c
 #define L_DB 0xcf8
+#define L_REP 0xca0
 #else /* firmware 1.2.1 */
 #define LUZ_ 0x1081ff60
 #define CAPA 0x1081e0d0
@@ -30,6 +31,7 @@
 #define L_FILAS 0xc58
 #define L_CUANTAS 0xc60
 #define L_DB 0xce8
+#define L_REP 0xc90
 #endif
 typedef unsigned u32; typedef unsigned short u16; typedef unsigned char u8; typedef short s16;
 #define W 160
