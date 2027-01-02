@@ -1,5 +1,5 @@
 /* comun.h */
-/* Panel de caratula estilo Classic / nano 3G para el iPod Video 5G, firmware 1.2.1. Codigo propio. */
+/* Panel de caratula estilo Classic / nano 3G para el iPod Video 5G, firmware 1.3 y 1.2.1. Codigo propio. */
 #ifdef V13 /* firmware 1.3 */
 #define LUZ_ 0x1081ff40
 #define CAPA 0x1081e0d4
@@ -39,9 +39,11 @@ typedef unsigned u32; typedef unsigned short u16; typedef unsigned char u8; type
 #define BIG 300
 #define RX (BIG-W)
 #define RY (BIG-H)
-#define NP 2
+#define NP 4          /* caratulas al azar listas en memoria */
+#define TROZO 16000   /* bytes que lee de una vez */
 #define FLAG 0x1000000
-#define MS 60
+#define MS 30         /* un cuadro del panel */
+#define GOLPE 60      /* ritmo de lo demas: fundido, pausas, lecturas */
 #define A __attribute__((noinline))
 #define B __attribute__((noinline))
 #define C __attribute__((noinline))
@@ -49,7 +51,7 @@ typedef unsigned u32; typedef unsigned short u16; typedef unsigned char u8; type
 struct st {
   u32 timer[10]; u32 g[17]; u32 b[10];
   char *view,*sw; int mode,run,src,tapa; u32 key; int x,y,dx,dy,n,pause,fade; u32 rnd; int ud,noart,div,playing;
-  int npool,left,fd,mx,fail,esc,vid,pm,tr,hb,h1,nb,sel,cf,om; u32 tt,hist[4]; u16 *pool[NP]; u16 *big,*prev,*buf,*orig;
+  int npool,left,fd,mx,fail,esc,vid,pm,tr,hb,h1,nb,sel,cf,om; u32 tt,ta,ac,lee,hist[4]; int cual,llena,calla; u32*fil; u16 *pool[NP]; u16 *big,*prev,*buf,*orig;
 };
 extern struct st *volatile S;
 extern const u16 menus[]; extern const char ruta[];

@@ -55,9 +55,13 @@ for sz,name in sorted(fn,reverse=True):
         continue
     r=min((r for r in free if r[1]>=sz),key=lambda r:r[1]);r[1]-=sz;r[2].append(name)
 free.sort();print('codigo',sum(x[0] for x in fn),'libre',[r[1] for r in free])
-open(TMP+'/l.ld','w').write('SECTIONS{ .cf %#x : {'%HU+TMP+'/f.o(.text .text.* .rodata .rodata.* .data .data.*) *(.text.cfdat) '+' '.join(TMP+'/c.o(%s)'%x for x in GR)+'} .cfb (NOLOAD) : {*(.bss.cfs)} '+''.join(' .r%d %#x : {%s}'%(i,a,' '.join('*(%s)'%x for x in ns)) for i,(a,_,ns) in enumerate(free) if ns)+' /DISCARD/ : {*(.ARM*) *(.comment)} }')
+open(TMP+'/l.ld','w').write('SECTIONS{ .cf %#x : {'%HU+TMP+'/f.o(.text .text.* .rodata .rodata.* .data .data.*) *(.text.cfdat) '+' '.join('*(%s)'%x for x in GR)+'} .cfb (NOLOAD) : {*(.bss.cfs)} '+''.join(' .r%d %#x : {%s}'%(i,a,' '.join('*(%s)'%x for x in ns)) for i,(a,_,ns) in enumerate(free) if ns)+' /DISCARD/ : {*(.ARM*) *(.comment)} }')
 F=X.F
 run('ld.lld','-T',TMP+'/l.ld',*['--defsym=%s=%#x'%q for q in F.items()],TMP+'/c.o',TMP+'/i.o',TMP+'/v.o',TMP+'/f.o',TMP+'/b.o','-o',TMP+'/l.elf')
+# nada puede quedar fuera de los bloques que se copian al firmware
+for l in subprocess.check_output(['llvm-size','-A',TMP+'/l.elf'],text=True).splitlines():
+    q=l.split()
+    if len(q)==3 and q[1]!='0' and q[0].startswith(('.text','.rodata','.data','.bss')):raise SystemExit('seccion suelta: '+l)
 for i,(a,_,ns) in enumerate(free):
     if ns:
         run('llvm-objcopy','-O','binary','-j','.r%d'%i,TMP+'/l.elf',TMP+'/r.bin');b=open(TMP+'/r.bin','rb').read();n[a:a+len(b)]=b
