@@ -25,7 +25,7 @@
 #define PAUSA 350000   /* us sin tocar la rueda: se acabo el giro */
 #define PASOL 16       /* pasos de rueda por letra */
 #define LENTO_ 200     /* y por debajo de la cual se vuelve a abrir la tapa central */
-#define VISTA 6        /* cartas visibles a cada lado en el giro rapido */
+#define VISTA 5        /* tapas que deben estar listas por delante en el giro rapido */
 #define CAJA 32        /* cuadro de la letra, en el sitio del titulo: 6 pixeles hasta el reflejo y 6 hasta el borde */
 #define LETRA 18       /* alto de la letra */
 #define ESC 25         /* 64*LETRA/46: los contornos estan dibujados a 46 */

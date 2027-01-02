@@ -23,11 +23,11 @@ Un parche que agrega Cover Flow y menús divididos al estilo del Classic al firm
 
 | Dedo | Cover Flow |
 |---|---|
-| Despacio, hasta unos 5 álbumes por segundo | La carátula del centro se abre de frente |
-| Media vuelta en menos de 0,7 segundos, o un ritmo rápido constante | Todas las carátulas van de lado, como una baraja de cartas |
+| Despacio, hasta unos 5 álbumes por segundo | La carátula del centro queda de frente y las demás la tocan a los dos lados |
+| Media vuelta en menos de 0,7 segundos, o un ritmo rápido constante | Las carátulas pasan en arco, como un carrusel visto desde adentro |
 | Tres vueltas completas más, sin parar | Salta de letra en letra y muestra la inicial |
 
-Al bajar la velocidad, la carátula del centro se abre de nuevo, aunque sigas con el dedo en la rueda. Una vuelta completa de la rueda son 16 álbumes.
+Al bajar la velocidad, la carátula del centro vuelve hacia adelante, aunque sigas con el dedo en la rueda. Una vuelta completa de la rueda son 16 álbumes.
 
 ## Antes de instalar
 
@@ -35,7 +35,7 @@ Al bajar la velocidad, la carátula del centro se abre de nuevo, aunque sigas co
 
 - Solo para el **iPod Video de 5.ª generación (2005)**, con firmware 1.3 o 1.2.1. No sirve para el 5.5G ni el Classic.
 - Las dos versiones han funcionado en **un solo iPod real**: la 1.2.1 durante unos días y la 1.3 desde entonces. El parche actual de la 1.3 es el que usa ese iPod. El parche actual de la 1.2.1, con las velocidades de la rueda y el nuevo Play, solo se ha probado en un emulador.
-- Ese iPod tiene memoria flash y unas 1000 canciones. No se ha probado con disco duro.
+- Ese iPod tiene memoria flash y 475 canciones. No se ha probado con disco duro.
 - En una simulación con 32 MB de RAM, Cover Flow funcionó con 8000 canciones y 889 álbumes. Con 15 000 (probado en una versión anterior de la 1.2.1), Cover Flow no se abrió.
 
 También cambia esto:
@@ -59,9 +59,9 @@ Los archivos `.bps` son los mismos parches para programas BPS. Se aplican al arc
 | Archivo | SHA-1 |
 |---|---|
 | Original 1.3 (`Firmware-13.6.3`) | `9b0e96ddec5c3832f548d65fbf1a1b026cce565f` |
-| Modificado 1.3 | `84de1f99f3776245b5322283bbe8ee70bc08fcd1` |
+| Modificado 1.3 | `6c60e610d277fdfee1fcbc384eb4cab5c06a7aa0` |
 | Original 1.2.1 (`Firmware-13.6.2.1`) | `905fc4fc09379de068d9c4d0053589ee3ff1733b` |
-| Modificado 1.2.1 | `c1b3d7f4e15ed5f4abe837f2ad2655ee95b72ae2` |
+| Modificado 1.2.1 | `6f808c7982c0701a3f6460aa14aaf7add2dce7f8` |
 
 ## Compilar desde el código
 

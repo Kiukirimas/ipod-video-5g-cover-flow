@@ -146,25 +146,19 @@ FRIO static int siguiente(int c){
 }
 /* ---- dibujo ---- */
 struct lugar{int x0,x1,h0,h1;};
-static const short LX0[]={96,232,262,292,322,352},LX1[]={224,284,314,344,374,404},LH0[]={128,96,96,96,96,96},LH1[]={128,120,120,120,120,120};
-/* giro rapido: tapas en perspectiva, en espejo desde el centro. El borde de afuera esta cerca (grande) y el
- * de adentro lejos (pequeno). Al cruzar el centro pasan de canto, nunca de frente */
-#define TAPA_ 30       /* ancho de cada tapa de perfil */
-#ifndef HUECO
-#define HUECO 4        /* separacion entre tapas */
-#endif
-#define PASO (TAPA_+HUECO)
-#define CERCA_ 124
-#define LEJOS_ 96
+/* medidas tomadas del Cover Flow de Apple (iPod nano 3G): las tapas se tocan, sin espacios */
+static const short LX0[]={96,224,252,280,308,336},LX1[]={224,266,294,322,350,378},LH0[]={128,90,90,90,90,90},LH1[]={128,128,128,128,128,128};
+/* giro rapido, tambien medido del de Apple (nano 5G): el carrusel conserva el arco. El giro se reparte entre varias tapas,
+ * el centro se hunde y las de afuera llegan a su tamano de siempre */
+static const short RX0[]={110,190,236,273,305,333},RX1[]={210,259,291,319,347,375},RH0[]={100,95,104,92,90,90},RH1[]={100,118,128,128,128,128};
 FRIO static void lugar(int d,struct lugar*p){
   int k=d<0?-d:d,i=k>>8,f=k&255; struct lugar q; if(i>4){i=4;f=256;}
 #define M(a) (a[i]+(((a[i+1]-a[i])*f)>>8))
   q.x0=M(LX0);q.x1=M(LX1);q.h0=M(LH0);q.h1=M(LH1);
+  if(F->ab<256){
+#define N(c,t) q.c=M(t)+((q.c-M(t))*F->ab>>8);
+    N(x0,RX0) N(x1,RX1) N(h0,RH0) N(h1,RH1) }
   if(d<0){ p->x0=CW-q.x1;p->x1=CW-q.x0;p->h0=q.h1;p->h1=q.h0; } else *p=q;
-  if(F->ab<256){ int e=d<0?-d:d,a=CW/2+(e*PASO>>8),b=e>256?a-TAPA_:CW/2+(e*HUECO>>8),l=e>64?LEJOS_:CERCA_-((CERCA_-LEJOS_)*e>>6),x0=b,x1=a-b<2?b+2:a,h0=l,h1=CERCA_;
-    if(d<0){ x0=CW-x1;x1=CW-b;h0=CERCA_;h1=l; }
-#define N(c) p->c=c+((p->c-c)*F->ab>>8);
-    N(x0) N(x1) N(h0) N(h1) }
 }
 /* prepara las columnas de una tapa; la mas cercana al centro gana */
 __attribute__((noinline)) static void tapa(const u16*t,const struct lugar*p,int lado){
@@ -291,7 +285,7 @@ static void cuadro(u16*dst,int todo){
   if(todo)for(i=ARRIBA*CW/2;i;i--)*z++=BLANCO;
   for(i=0;i<CW;i++)F->co[i].q=0;
   /* manda la mas cercana al centro */
-  for(k=0;k<=2*VISTA;k++){ int d;
+  for(k=0;k<=2*(LADO+1);k++){ int d;
     i=k&1?c+((k+1)>>1):c-(k>>1);
     d=i*256-F->pos; if(i<0||i>=F->n)continue;
     lugar(d,&p); if(p.x0>=CW||p.x1<=0)continue;
@@ -300,7 +294,7 @@ static void cuadro(u16*dst,int todo){
 #endif
     { int j=F->donde[i]; const u16*t=j>=0?F->tex[j]:F->vacia;
       /* saltando de letra en letra: mientras llega la tapa buena corre otra ya cargada, en vez de una vacia */
-      if(j<0&&F->sal&&F->ns){ { u32 w=i*7; j=w-UDIV(w,F->ns)*F->ns; } { int u=F->ns; while(u--&&F->de[j]<0)if(++j==F->ns)j=0; } if(F->de[j]>=0)t=F->tex[j]; } tapa(t,&p,F->ab<128||d>128||d<-128); }
+      if(j<0&&F->sal&&F->ns){ { u32 w=i*7; j=w-UDIV(w,F->ns)*F->ns; } { int u=F->ns; while(u--&&F->de[j]<0)if(++j==F->ns)j=0; } if(F->de[j]>=0)t=F->tex[j]; } tapa(t,&p,F->ab>=128&&(d>128||d<-128)); }
   }
   tiras();
   /* de perfil no hay texto debajo; la letra sale solo en la busqueda (-2) y se queda hasta que la tapa termina de abrirse */

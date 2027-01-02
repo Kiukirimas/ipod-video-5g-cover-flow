@@ -23,11 +23,11 @@ A patch that adds Cover Flow and Classic-style split menus to Apple's own firmwa
 
 | Finger | Cover Flow |
 |---|---|
-| Slow, up to about 5 albums per second | The center cover opens and faces you |
-| Half a turn in under 0.7 seconds, or a steady fast pace | All covers turn sideways, like a deck of cards |
+| Slow, up to about 5 albums per second | The center cover faces you, with the others touching it on both sides |
+| Half a turn in under 0.7 seconds, or a steady fast pace | The covers sweep past in an arc, like a carousel seen from inside |
 | Three more full turns without stopping | Jumps from letter to letter and shows the initial |
 
-Slow down and the center cover opens again, even if your finger is still on the wheel. One full turn of the wheel is 16 albums.
+Slow down and the center cover comes forward again, even if your finger is still on the wheel. One full turn of the wheel is 16 albums.
 
 ## Before you install
 
@@ -35,7 +35,7 @@ Slow down and the center cover opens again, even if your finger is still on the 
 
 - Only for the **5th generation (2005) iPod Video**, with firmware 1.3 or 1.2.1. Not for the 5.5G or the Classic.
 - Both versions have run on **one real iPod**: 1.2.1 for a few days and 1.3 since then. The current 1.3 patch is running on it. The current 1.2.1 patch, with the wheel speeds and the new Play button, has only been tested in an emulator.
-- That iPod has flash storage and about 1,000 songs. It has not been tested on a hard drive.
+- That iPod has flash storage and 475 songs. It has not been tested on a hard drive.
 - In a simulation with 32 MB of RAM, Cover Flow worked with 8,000 songs and 889 albums. At 15,000 (tested on an earlier 1.2.1 version), Cover Flow did not open.
 
 It also changes these things:
@@ -59,9 +59,9 @@ The `.bps` files are the same patches for BPS tools. Apply them to the file insi
 | File | SHA-1 |
 |---|---|
 | Original 1.3 (`Firmware-13.6.3`) | `9b0e96ddec5c3832f548d65fbf1a1b026cce565f` |
-| Patched 1.3 | `84de1f99f3776245b5322283bbe8ee70bc08fcd1` |
+| Patched 1.3 | `6c60e610d277fdfee1fcbc384eb4cab5c06a7aa0` |
 | Original 1.2.1 (`Firmware-13.6.2.1`) | `905fc4fc09379de068d9c4d0053589ee3ff1733b` |
-| Patched 1.2.1 | `c1b3d7f4e15ed5f4abe837f2ad2655ee95b72ae2` |
+| Patched 1.2.1 | `6f808c7982c0701a3f6460aa14aaf7add2dce7f8` |
 
 ## Build from source
 
